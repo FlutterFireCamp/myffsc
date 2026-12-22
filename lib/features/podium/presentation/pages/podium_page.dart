@@ -142,26 +142,30 @@ class _PodiumPageState extends State<PodiumPage> {
 
                         // 2. Top 10 Section Header (Fixed - Not scrollable)
                         Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                "Top 10 (Places 4 à 10)",
-                                style: AppTextStyles.titleSmall.copyWith(
-                                  color: AppColors.textPrimary,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              Text(
-                                "${data.totalParticipants} participants",
-                                style: AppTextStyles.bodySmall.copyWith(
-                                  color: AppColors.textMuted,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+  padding: EdgeInsets.symmetric(horizontal: 5.w),
+  child: Row(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    children: [
+      Expanded(
+        child: Text(
+          "Top 10 (Places 4 à 10)",
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: AppTextStyles.titleSmall.copyWith(
+            color: AppColors.textPrimary,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+      Text(
+        "${data.totalParticipants} participants",
+        style: AppTextStyles.bodySmall.copyWith(
+          color: AppColors.textMuted,
+        ),
+      ),
+    ],
+  ),
+),
                         SizedBox(height: 1.h),
 
                         // 3. Scrollable List of Ranks 4 to 10 Only (Refresh via AppBar Action)
