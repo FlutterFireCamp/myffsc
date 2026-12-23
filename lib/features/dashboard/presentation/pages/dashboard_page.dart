@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
@@ -103,7 +103,13 @@ class _DashboardPageState extends State<DashboardPage> {
                       "Salut, ${currentUser.firstName} 👋🏾",
                       style: AppTextStyles.h3,
                     ),
-                    Text("Apprenant FFSC 💙☀️", style: AppTextStyles.bodySmall),
+                    Text(
+                      "Apprenant FFSC 💙☀️",
+                      style: AppTextStyles.bodySmall,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      softWrap: false,
+                    ),
                   ],
                 ),
               ),
