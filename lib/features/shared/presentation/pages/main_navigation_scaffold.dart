@@ -13,7 +13,6 @@ class MainNavigationScaffold extends StatelessWidget {
 
   const MainNavigationScaffold({super.key, required this.navigationShell});
 
-  static const int _podiumTabIndex = 4;
   void _onTap(int index) {
     navigationShell.goBranch(
       index,
@@ -23,6 +22,12 @@ class MainNavigationScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final activeBranch =
+        navigationShell.route.branches[navigationShell.currentIndex];
+    final isPodiumTab = activeBranch.routes.any(
+      (route) => route is GoRoute && route.name == RouteNames.podium,
+    );
+
     return PopScope(
       canPop: navigationShell.currentIndex == 0,
       onPopInvokedWithResult: (didPop, result) {
@@ -33,7 +38,7 @@ class MainNavigationScaffold extends StatelessWidget {
       child: Scaffold(
         backgroundColor: AppColors.background,
         body: navigationShell,
-        floatingActionButton: navigationShell.currentIndex == _podiumTabIndex
+        floatingActionButton: isPodiumTab
             ? null
             : StreamBuilder<bool>(
                 stream: sl<CampConfigService>().isCampEndedStream,

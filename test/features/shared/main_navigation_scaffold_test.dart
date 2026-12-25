@@ -68,6 +68,13 @@ void main() {
     WidgetTester tester, {
     required String location,
     required bool campEnded,
+    List<String> branchPaths = const [
+      '/home',
+      '/tests',
+      '/programs',
+      '/news',
+      '/podium',
+    ],
   }) async {
     tester.view.physicalSize = const Size(720, 1600);
     tester.view.devicePixelRatio = 2;
@@ -78,7 +85,6 @@ void main() {
       () => campConfig.isCampEndedStream,
     ).thenAnswer((_) => const Stream<bool>.empty());
 
-    final paths = ['/home', '/tests', '/programs', '/news', '/podium'];
     final router = GoRouter(
       initialLocation: location,
       routes: [
@@ -86,10 +92,11 @@ void main() {
           builder: (_, _, shell) =>
               MainNavigationScaffold(navigationShell: shell),
           branches: [
-            for (final path in paths)
+            for (final path in branchPaths)
               StatefulShellBranch(
                 routes: [
                   GoRoute(
+                    name: path == '/podium' ? RouteNames.podium : path,
                     path: path,
                     builder: (_, _) => path == '/podium'
                         ? const PodiumPage()
@@ -129,6 +136,19 @@ void main() {
       expect(find.byType(FloatingActionButton), findsNothing);
     });
   }
+
+  testWidgets('Podium remains without a FAB when branch order changes', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      location: '/podium',
+      campEnded: false,
+      branchPaths: ['/podium', '/home', '/tests', '/programs', '/news'],
+    );
+
+    expect(find.byType(FloatingActionButton), findsNothing);
+  });
 
   testWidgets('Accueil, camp actif : le FAB se déploie', (tester) async {
     await pumpApp(tester, location: '/home', campEnded: false);
